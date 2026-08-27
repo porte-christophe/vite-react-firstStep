@@ -5,14 +5,15 @@ function App() {
   const Titre = "To Do List";
   let [tab, setTab] = useState(["Abeille", "Baleine", "Corbeau"]);
 
-
+  console.log(tab);
 
   function addTask(){
     setTab([...tab, document.getElementsByName("nexTask")[0].value]);
   }
 
-  function deleteTask(){
-    console.log("prout");
+  function deleteTask(id:number){
+    setTab(tab.filter((e, index) => index != id));
+    
   }
 
 
@@ -28,13 +29,13 @@ function App() {
       <main>
         <ul>
           {
-            tab.map((element) => (
-              <li key={element}>
+            tab.map((element, index) => (
+              <li key={index}>
                 <input type="checkbox"/>
                 <label htmlFor="texte">Animal: </label>
                 <input type="text" name="texte" value={element} disabled/>
                 <button>Modifier</button>
-                <button onClick={deleteTask}>Supprimer</button>
+                <button onClick={()=>{deleteTask(index)}}>Supprimer</button>
 
               </li>
             ))
