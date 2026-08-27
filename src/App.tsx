@@ -20,6 +20,10 @@ function App() {
     document.getElementsByName("texte")[id].value = "";
   }
 
+  function checkTask(id:number){
+    document.getElementsByClassName("checkbox")[id].checked ? document.getElementsByName("texte")[id].disabled = true : document.getElementsByName("texte")[id].disabled = false;
+  }
+
 
   return (
     <>
@@ -35,7 +39,7 @@ function App() {
           {
             tab.map((element, index) => (
               <li key={index}>
-                <input type="checkbox"/>
+                <input type="checkbox" className="checkbox" onChange={()=>{checkTask(index)}}/>
                 <input type="text" name="texte" placeholder={element}/>
                 <button onClick={()=>{updateTask(index)}}>Modifier</button>
                 <button onClick={()=>{deleteTask(index)}}>Supprimer</button>
